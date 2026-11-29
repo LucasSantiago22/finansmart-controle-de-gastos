@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d4e">
+  <meta name="description" content="Visão geral do FinanSmart com saldo, gastos por categoria, orçamento e movimentações do mês.">
+  <title>Visão geral · FinanSmart</title>
+  <link rel="icon" href="assets/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="bg-fundo font-sans text-tinta antialiased">
+  <a href="#visao-geral" class="pular">Pular para o conteúdo</a>
+  <!-- Os ícones ficam na própria página para funcionar também pelo arquivo local. -->
+  <svg class="hidden" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-painel" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+      <symbol id="i-categorias" viewBox="0 0 24 24"><path d="M10.5 3.3a8.8 8.8 0 1 0 10.2 10.2H10.5Z"/><path d="M14 2.8a8.1 8.1 0 0 1 7.2 7.2H14Z"/></symbol>
+      <symbol id="i-movimentos" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4 4-4-4 4-4"/></symbol>
+      <symbol id="i-carteira" viewBox="0 0 24 24"><path d="m4.5 7 12.2-3.3a1.3 1.3 0 0 1 1.6 1.2V7"/><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M21 11.4h-4.1a2.1 2.1 0 0 0 0 4.2H21"/><path d="M17.2 13.5h.1"/></symbol>
+      <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4m9-4v4m-13 3.5h17M8 15h2m3.5 0h2"/></symbol>
+      <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 3.5v11m-4.2-4.2L12 14.5l4.2-4.2M4.5 15.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3.5"/></symbol>
+      <symbol id="i-entrada" viewBox="0 0 24 24"><path d="m18.5 5.5-13 13m0-9v9h9"/></symbol>
+      <symbol id="i-saida" viewBox="0 0 24 24"><path d="m5.5 18.5 13-13m0 9v-9h-9"/></symbol>
+      <symbol id="i-alvo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-cesta" viewBox="0 0 24 24"><path d="m3 10 2.3 9h13.4l2.3-9ZM2.5 10h19M7.5 10 11 4m5.5 6L13 4M9 13v3m6-3v3"/></symbol>
+      <symbol id="i-maleta" viewBox="0 0 24 24"><rect x="3" y="7.5" width="18" height="12.5" rx="2.2"/><path d="M8 7.5v-2A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5v2M3 12a26 26 0 0 0 18 0m-9 0v2"/></symbol>
+      <symbol id="i-onibus" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="16" rx="3"/><path d="M5 11h14M8 19v2m8-2v2M8.5 15h1m5 0h1M9 6h6"/></symbol>
+      <symbol id="i-ingresso" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4Zm12 1.5v1m0 2v1m0 2v1"/></symbol>
+      <symbol id="i-casa" viewBox="0 0 24 24"><path d="m2.8 11.5 9.2-8 9.2 8M5.5 10v10H10v-5h4v5h4.5V10"/></symbol>
+      <symbol id="i-seta" viewBox="0 0 24 24"><path d="m7.5 10 4.5 4.5 4.5-4.5"/></symbol>
+      <symbol id="i-pessoa" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.3"/><path d="M5.5 20v-1.5a6.5 6.5 0 0 1 13 0V20"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="min-h-screen lg:flex">
+    <aside class="barra-lateral flex flex-col bg-marinho text-white lg:sticky lg:top-0 lg:h-screen lg:shrink-0">
+      <a class="marca inline-flex items-center gap-2.5" href="#visao-geral" aria-label="FinanSmart, início">
+        <img src="assets/marca.svg" alt="" width="35" height="35">
+        <span>Finan<span class="marca-destaque">Smart</span></span>
+      </a>
+      <nav aria-label="Navegação do painel" class="navegacao grid grid-cols-3 lg:flex lg:flex-col lg:gap-1.5">
+        <a class="nav-item nav-visao-geral" href="#visao-geral"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-painel"></use></svg><span>Visão geral</span></a>
+        <a class="nav-item nav-categorias" href="#categorias"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-categorias"></use></svg><span>Categorias</span></a>
+        <a class="nav-item nav-movimentacoes" href="#movimentacoes"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-movimentos"></use></svg><span>Movimentações</span></a>
+      </nav>
+      <div class="conta-exemplo mt-auto hidden items-center gap-3 lg:flex">
+        <span class="avatar"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pessoa"></use></svg></span>
+        <div><strong>Conta pessoal</strong><span>Perfil de exemplo</span></div>
+      </div>
+    </aside>
+
+    <main id="visao-geral" tabindex="-1" class="min-w-0 flex-1">
+      <div class="barra-superior">
+        <div class="limite flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <span class="contexto flex items-center gap-2.5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-carteira"></use></svg><span>Controle de gastos</span></span>
+          <time class="periodo inline-flex items-center gap-2" datetime="2026-11"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendario"></use></svg>Novembro de 2026</time>
+        </div>
+      </div>
+
+      <div class="limite conteudo">
+        <header class="cabecalho flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="titulo">Visão geral</h1>
+            <p class="subtitulo">Acompanhe sua vida financeira.</p>
+          </div>
+          <a class="botao-extrato inline-flex items-center justify-center gap-2" href="dados/extrato-novembro-2026.csv" download>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-baixar"></use></svg>Baixar extrato<span class="sr-only"> de novembro em CSV</span>
+          </a>
+        </header>
+
+        <section aria-label="Resumo financeiro" class="resumo grid grid-cols-1 gap-3.5 min-[360px]:grid-cols-2 sm:gap-4 md:grid-cols-3">
+          <article class="cartao-resumo cartao-saldo relative isolate overflow-hidden min-[360px]:col-span-2 md:col-span-1">
+            <div aria-hidden="true" class="desenho-saldo"><i></i><i></i><i></i></div>
+            <h2 class="rotulo-resumo flex items-center gap-2.5"><span class="icone-resumo"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-carteira"></use></svg></span>Saldo atual</h2>
+            <p class="valor-resumo tabular-nums">R$&nbsp;4.850,00</p>
+            <p class="detalhe-resumo">Saldo anterior de R$ 2.600,00</p>
+          </article>
+          <article class="cartao-resumo">
+            <h2 class="rotulo-resumo flex items-center gap-2.5"><span class="icone-resumo tom-entrada"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-entrada"></use></svg></span>Receitas do mês</h2>
+            <p class="valor-resumo tabular-nums">R$&nbsp;3.500,00</p>
+            <p class="detalhe-resumo">2 entradas no período</p>
+          </article>
+          <article class="cartao-resumo">
+            <h2 class="rotulo-resumo flex items-center gap-2.5"><span class="icone-resumo tom-saida"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-saida"></use></svg></span>Despesas do mês</h2>
+            <p class="valor-resumo tabular-nums">R$&nbsp;1.250,00</p>
+            <p class="detalhe-resumo">6 saídas no período</p>
+          </article>
+        </section>
+
+        <div class="analise grid grid-cols-1 gap-4 md:grid-cols-[1.3fr_1fr] xl:grid-cols-[1.35fr_1fr]">
+          <section id="categorias" class="painel" aria-labelledby="titulo-categorias" tabindex="-1">
+            <h2 id="titulo-categorias" class="titulo-painel">Despesas por categoria</h2>
+            <div class="distribuicao">
+              <div class="rosca" aria-hidden="true">
+                <div class="centro-rosca"><span>Total gasto</span><strong>R$ 1.250</strong></div>
+              </div>
+              <ul class="legenda" aria-label="Participação de cada categoria nas despesas">
+                <li><span class="categoria-nome"><i class="ponto cor-comida" aria-hidden="true"></i>Alimentação</span><strong>R$&nbsp;500,00</strong><span class="percentual">40%</span></li>
+                <li><span class="categoria-nome"><i class="ponto cor-moradia" aria-hidden="true"></i>Moradia</span><strong>R$&nbsp;375,00</strong><span class="percentual">30%</span></li>
+                <li><span class="categoria-nome"><i class="ponto cor-transporte" aria-hidden="true"></i>Transporte</span><strong>R$&nbsp;250,00</strong><span class="percentual">20%</span></li>
+                <li><span class="categoria-nome"><i class="ponto cor-lazer" aria-hidden="true"></i>Lazer</span><strong>R$&nbsp;125,00</strong><span class="percentual">10%</span></li>
+              </ul>
+            </div>
+          </section>
+          <section id="orcamento" class="painel painel-orcamento" aria-labelledby="titulo-orcamento">
+            <div class="flex items-center justify-between gap-3">
+              <h2 id="titulo-orcamento" class="titulo-painel">Orçamento do mês</h2>
+              <svg class="icon icone-alvo" aria-hidden="true" focusable="false"><use href="#i-alvo"></use></svg>
+            </div>
+            <p class="legenda-orcamento">Disponível para gastar</p>
+            <p class="valor-orcamento tabular-nums">R$&nbsp;750,00</p>
+            <meter class="medidor" min="0" max="2000" value="1250" aria-label="Orçamento utilizado" aria-valuetext="R$ 1.250,00 de R$ 2.000,00, ou 62,5%">62,5%</meter>
+            <div class="info-orcamento flex flex-wrap items-center justify-between gap-2">
+              <strong>62,5% utilizado</strong><span>Limite de R$ 2.000,00</span>
+            </div>
+          </section>
+        </div>
+
+        <section id="movimentacoes" class="painel painel-extrato" aria-labelledby="titulo-movimentacoes" tabindex="-1">
+          <h2 id="titulo-movimentacoes" class="titulo-painel titulo-extrato">Últimas movimentações</h2>
+          <div class="historico">
+            <input class="sr-only" id="historico-completo" type="checkbox" aria-controls="tabela-extrato" aria-label="Exibir todas as oito movimentações">
+            <table id="tabela-extrato" class="tabela w-full">
+              <caption class="sr-only">Movimentações de novembro de 2026, da mais recente à mais antiga</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Descrição</th>
+                  <th scope="col" class="hidden sm:table-cell">Categoria</th>
+                  <th scope="col" class="hidden sm:table-cell">Data</th>
+                  <th scope="col" class="cab-valor">Valor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <div class="flex items-center gap-3">
+                      <span class="icone-lancamento tom-comida"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cesta"></use></svg></span>
+                      <div class="min-w-0">
+                        <span class="nome-lancamento">Supermercado do bairro</span>
+                        <span class="meta-mobile sm:hidden">Alimentação · <time datetime="2026-11-25">25 nov.</time></span>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="hidden sm:table-cell">Alimentação</td>
+                  <td class="hidden whitespace-nowrap sm:table-cell"><time datetime="2026-11-25">25 nov.</time></td>
+                  <td class="valor-lancamento"><span class="sr-only">Despesa de </span><span aria-hidden="true">− </span>R$&nbsp;215,00</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <div class="flex items-center gap-3">
+                      <span class="icone-lancamento tom-renda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-maleta"></use></svg></span>
+                      <div class="min-w-0">
+                        <span class="nome-lancamento">Projeto freelance</span>
+                        <span class="meta-mobile sm:hidden">Trabalho · <time datetime="2026-11-23">23 nov.</time></span>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="hidden sm:table-cell">Trabalho</td>
+                  <td class="hidden whitespace-nowrap sm:table-cell"><time datetime="2026-11-23">23 nov.</time></td>
+                  <td class="valor-lancamento valor-entrada"><span class="sr-only">Receita de </span><span aria-hidden="true">+ </span>R$&nbsp;500,00</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <div class="flex items-center gap-3">
+                      <span class="icone-lancamento tom-transporte"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-onibus"></use></svg></span>
+                      <div class="min-w-0">
+                        <span class="nome-lancamento">Passe mensal de ônibus</span>
+                        <span class="meta-mobile sm:hidden">Transporte · <time datetime="2026-11-20">20 nov.</time></span>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="hidden sm:table-cell">Transporte</td>
+                  <td class="hidden whitespace-nowrap sm:table-cell"><time datetime="2026-11-20">20 nov.</time></td>
+                  <td class="valor-lancamento"><span class="sr-only">Despesa de </span><span aria-hidden="true">− </span>R$&nbsp;250,00</td>
+                </tr>
+                <tr class="movimento-anterior">
+                  <th scope="row">
+                    <div class="flex items-center gap-3">
+                      <span class="icone-lancamento tom-comida"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cesta"></use></svg></span>
+                      <div class="min-w-0">
+                        <span class="nome-lancamento">Compras na feira</span>
+                        <span class="meta-mobile sm:hidden">Alimentação · <time datetime="2026-11-16">16 nov.</time></span>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="hidden sm:table-cell">Alimentação</td>
+                  <td class="hidden whitespace-nowrap sm:table-cell"><time datetime="2026-11-16">16 nov.</time></td>
+                  <td class="valor-lancamento"><span class="sr-only">Despesa de </span><span aria-hidden="true">− </span>R$&nbsp;285,00</td>
+                </tr>
+                <tr class="movimento-anterior">
+                  <th scope="row">
+                    <div class="flex items-center gap-3">
+                      <span class="icone-lancamento tom-lazer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-ingresso"></use></svg></span>
+                      <div class="min-w-0">
+                        <span class="nome-lancamento">Cinema e passeios</span>
+                        <span class="meta-mobile sm:hidden">Lazer · <time datetime="2026-11-14">14 nov.</time></span>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="hidden sm:table-cell">Lazer</td>
+                  <td class="hidden whitespace-nowrap sm:table-cell"><time datetime="2026-11-14">14 nov.</time></td>
+                  <td class="valor-lancamento"><span class="sr-only">Despesa de </span><span aria-hidden="true">− </span>R$&nbsp;125,00</td>
+                </tr>
+                <tr class="movimento-anterior">
+                  <th scope="row">
+                    <div class="flex items-center gap-3">
+                      <span class="icone-lancamento tom-moradia"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-casa"></use></svg></span>
+                      <div class="min-w-0">
+                        <span class="nome-lancamento">Energia e internet</span>
+                        <span class="meta-mobile sm:hidden">Moradia · <time datetime="2026-11-10">10 nov.</time></span>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="hidden sm:table-cell">Moradia</td>
+                  <td class="hidden whitespace-nowrap sm:table-cell"><time datetime="2026-11-10">10 nov.</time></td>
+                  <td class="valor-lancamento"><span class="sr-only">Despesa de </span><span aria-hidden="true">− </span>R$&nbsp;150,00</td>
+                </tr>
+                <tr class="movimento-anterior">
+                  <th scope="row">
+                    <div class="flex items-center gap-3">
+                      <span class="icone-lancamento tom-moradia"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-casa"></use></svg></span>
+                      <div class="min-w-0">
+                        <span class="nome-lancamento">Condomínio</span>
+                        <span class="meta-mobile sm:hidden">Moradia · <time datetime="2026-11-06">06 nov.</time></span>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="hidden sm:table-cell">Moradia</td>
+                  <td class="hidden whitespace-nowrap sm:table-cell"><time datetime="2026-11-06">06 nov.</time></td>
+                  <td class="valor-lancamento"><span class="sr-only">Despesa de </span><span aria-hidden="true">− </span>R$&nbsp;225,00</td>
+                </tr>
+                <tr class="movimento-anterior">
+                  <th scope="row">
+                    <div class="flex items-center gap-3">
+                      <span class="icone-lancamento tom-renda"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-maleta"></use></svg></span>
+                      <div class="min-w-0">
+                        <span class="nome-lancamento">Salário</span>
+                        <span class="meta-mobile sm:hidden">Trabalho · <time datetime="2026-11-05">05 nov.</time></span>
+                      </div>
+                    </div>
+                  </th>
+                  <td class="hidden sm:table-cell">Trabalho</td>
+                  <td class="hidden whitespace-nowrap sm:table-cell"><time datetime="2026-11-05">05 nov.</time></td>
+                  <td class="valor-lancamento valor-entrada"><span class="sr-only">Receita de </span><span aria-hidden="true">+ </span>R$&nbsp;3.000,00</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="rodape-extrato flex flex-wrap items-center justify-between gap-2">
+              <span class="quantidade"><span class="quando-fechado">3 de 8</span><span class="quando-aberto">8 de 8</span> movimentações</span>
+              <label for="historico-completo" class="alternar-historico inline-flex items-center gap-1.5">
+                <span class="quando-fechado">Ver todas</span><span class="quando-aberto">Mostrar menos</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-seta"></use></svg>
+              </label>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
