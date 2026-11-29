@@ -1,6 +1,6 @@
 # FinanSmart · Controle de gastos
 
-Tela de visão geral do projeto Fintech da FIAP. O painel reúne saldo, receitas, despesas por categoria, orçamento e movimentações de novembro de 2026. Os dados são fictícios.
+Tela de visão geral do projeto . O painel reúne saldo, receitas, despesas por categoria, orçamento e movimentações de novembro de 2026. Os dados são fictícios.
 
 ## Como abrir
 
