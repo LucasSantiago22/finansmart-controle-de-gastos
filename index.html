@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142d4e">
+  <meta name="theme-color" content="#151b35">
   <meta name="description" content="Visão geral do FinanSmart com saldo, gastos por categoria, orçamento e movimentações do mês.">
   <title>Visão geral · FinanSmart</title>
   <link rel="icon" href="assets/marca.svg" type="image/svg+xml">
@@ -50,7 +50,7 @@
       </div>
     </aside>
 
-    <main id="visao-geral" tabindex="-1" class="min-w-0 flex-1">
+    <main id="visao-geral" tabindex="-1" class="principal min-w-0 flex-1">
       <div class="barra-superior">
         <div class="limite flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <span class="contexto flex items-center gap-2.5"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-carteira"></use></svg><span>Controle de gastos</span></span>
@@ -61,7 +61,7 @@
       <div class="limite conteudo">
         <header class="cabecalho flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 class="titulo">Visão geral</h1>
+            <h1 class="titulo">Visão <em>geral</em></h1>
             <p class="subtitulo">Acompanhe sua vida financeira.</p>
           </div>
           <a class="botao-extrato inline-flex items-center justify-center gap-2" href="dados/extrato-novembro-2026.csv" download>
@@ -69,21 +69,23 @@
           </a>
         </header>
 
-        <section aria-label="Resumo financeiro" class="resumo grid grid-cols-1 gap-3.5 min-[360px]:grid-cols-2 sm:gap-4 md:grid-cols-3">
-          <article class="cartao-resumo cartao-saldo relative isolate overflow-hidden min-[360px]:col-span-2 md:col-span-1">
-            <div aria-hidden="true" class="desenho-saldo"><i></i><i></i><i></i></div>
-            <h2 class="rotulo-resumo flex items-center gap-2.5"><span class="icone-resumo"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-carteira"></use></svg></span>Saldo atual</h2>
-            <p class="valor-resumo tabular-nums">R$&nbsp;4.850,00</p>
-            <p class="detalhe-resumo">Saldo anterior de R$ 2.600,00</p>
+        <section aria-label="Resumo financeiro" class="resumo grid grid-cols-1 gap-3.5 min-[360px]:grid-cols-2 sm:gap-4 md:grid-cols-[1.55fr_1fr_1fr]">
+          <article class="cartao-resumo cartao-saldo min-[360px]:col-span-2 md:col-span-1">
+            <div class="min-w-0">
+              <h2 class="rotulo-resumo flex items-center gap-2.5"><span class="icone-resumo"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-carteira"></use></svg></span>Saldo atual</h2>
+              <p class="valor-resumo tabular-nums"><span class="moeda">R$</span>&nbsp;4.850,00</p>
+              <p class="detalhe-resumo">Saldo anterior de R$ 2.600,00</p>
+            </div>
+            <img class="cofrinho" src="assets/cofrinho.webp" width="600" height="495" alt="">
           </article>
           <article class="cartao-resumo">
             <h2 class="rotulo-resumo flex items-center gap-2.5"><span class="icone-resumo tom-entrada"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-entrada"></use></svg></span>Receitas do mês</h2>
-            <p class="valor-resumo tabular-nums">R$&nbsp;3.500,00</p>
+            <p class="valor-resumo tabular-nums"><span class="moeda">R$</span>&nbsp;3.500,00</p>
             <p class="detalhe-resumo">2 entradas no período</p>
           </article>
           <article class="cartao-resumo">
             <h2 class="rotulo-resumo flex items-center gap-2.5"><span class="icone-resumo tom-saida"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-saida"></use></svg></span>Despesas do mês</h2>
-            <p class="valor-resumo tabular-nums">R$&nbsp;1.250,00</p>
+            <p class="valor-resumo tabular-nums"><span class="moeda">R$</span>&nbsp;1.250,00</p>
             <p class="detalhe-resumo">6 saídas no período</p>
           </article>
         </section>
@@ -109,7 +111,7 @@
               <svg class="icon icone-alvo" aria-hidden="true" focusable="false"><use href="#i-alvo"></use></svg>
             </div>
             <p class="legenda-orcamento">Disponível para gastar</p>
-            <p class="valor-orcamento tabular-nums">R$&nbsp;750,00</p>
+            <p class="valor-orcamento tabular-nums"><span class="moeda">R$</span>&nbsp;750,00</p>
             <meter class="medidor" min="0" max="2000" value="1250" aria-label="Orçamento utilizado" aria-valuetext="R$ 1.250,00 de R$ 2.000,00, ou 62,5%">62,5%</meter>
             <div class="info-orcamento flex flex-wrap items-center justify-between gap-2">
               <strong>62,5% utilizado</strong><span>Limite de R$ 2.000,00</span>
